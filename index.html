@@ -66,6 +66,9 @@ h1,h2,.script{font-family:"Pacifico","Brush Script MT","Segoe Script",cursive;fo
 .pie{margin-top:22px;max-width:30ch;font-size:1.2rem;line-height:1.45}
 .pie b{font-weight:800;color:var(--rosa)}
 
+.aviso{font-size:clamp(1.7rem,7.5vw,2.6rem);line-height:1.3;max-width:15em;text-shadow:0 3px 14px rgba(0,0,0,.4)}
+.aviso b{color:var(--rosa);font-weight:400}
+
 /* ---------- final ---------- */
 #final h2{font-size:clamp(2rem,9vw,3.2rem);line-height:1.2;margin-bottom:20px}
 #final p{font-size:1.2rem;line-height:1.55;max-width:32ch;margin-bottom:14px}
@@ -119,7 +122,7 @@ h1,h2,.script{font-family:"Pacifico","Brush Script MT","Segoe Script",cursive;fo
 <section class="escena" id="felicitacion">
   <h1>Feliz cumpleaños</h1>
   <div class="nombre script">Juan David</div>
-  <div class="edad">28<small>años de ser tú</small></div>
+  <div class="edad">28<small>años de ser tú<br>(ya casi se te vence la garantía)</small></div>
 </section>
 
 <!-- Las escenas de fotos se arman desde el script -->
@@ -127,7 +130,7 @@ h1,h2,.script{font-family:"Pacifico","Brush Script MT","Segoe Script",cursive;fo
 
 <section class="escena" id="final">
   <h2>Y ahora lo último</h2>
-  <p>Espérate hasta el 15, que ese día me pagan y te doy tu regalo de cumpleaños.</p>
+  <p>Espérate hasta el 15, que ese día me pagan y te doy tu regalo de cumpleaños. Aguanta vivo hasta entonces, porfa.</p>
   <p>Mientras tanto, quiero que sepas que te amo y te quiero mucho.</p>
   <div class="firma script">Yesica ❤</div>
 </section>
@@ -138,20 +141,35 @@ h1,h2,.script{font-family:"Pacifico","Brush Script MT","Segoe Script",cursive;fo
 (function(){
   // Cada paso: foto, giro del marco y lo que dice debajo.
   var pasos = [
-    {img:'images/juan-frenillos.jpg', giro:-2, txt:'Primero, los dientes de antes. Sí, <b>frenillos</b> 😂'},
-    {img:'images/juan-sonrisa.jpg', giro:2,  txt:'Y mira cómo quedó esa sonrisa. Ya no tienes los dientes así, pero es un recuerdo y yo lo guardo.'},
-    {img:'images/juan-bandera.jpg', giro:-2, txt:'Siempre sonriendo, hasta con la bandera de testigo.'},
-    {img:'images/nana-brazos.jpg', giro:2,   txt:'Y como donde estás tú anda la <b>nana</b>, aquí va ella con su cara de “yo no pedí foto”.'},
-    {img:'images/nana-sofa.jpg', giro:-2,    txt:'La nana posando como toda una señora, con arbolito de Navidad y todo.'},
-    {img:'images/nana-cama.jpg', giro:2,     txt:'La dueña de la casa, descansando.'},
-    {img:'images/nana-dormida.jpg', giro:-1, txt:'Ella celebrando tu cumpleaños con una siesta.'},
-    {img:'images/juan-nana-cerca.jpg', giro:2, txt:'Tú y la nana, cara a cara.'},
-    {video:'video/nana-y-juan.mp4', poster:'images/poster-nana-juan.jpg', giro:-2, txt:'La nana vigilándote hasta de noche. Dale play 🐱'},
-    {img:'images/nana-juan.jpg', giro:2,     txt:'Tú y la nana durmiendo juntos. Esta me derrite.'},
-    {img:'images/nosotros-sol.jpg', giro:-2, txt:'Ahora sí, nosotros. Con sol, audífonos y tu cara de “tómala ya”.'},
+    {img:'images/juan-frenillos.jpg', giro:-2, txt:'Sonrisa chueca número uno. El ortodoncista todavía llora.'},
+    {img:'images/juan-sonrisa.jpg', giro:2,  txt:'Sonrisa chueca número dos, todavía más chueca. Con brackets o sin ellos nunca sonríes derecho, y así te quiero.'},
+    {img:'images/juan-dog.jpg', giro:-2,     txt:'Brackets, gafas, un perro en la camiseta y la dignidad en pausa.'},
+    {img:'images/juan-bandera.jpg', giro:2,  txt:'Con la bandera de Colombia, el único país que todavía te aguanta.'},
+    {img:'images/cara1.jpg', giro:-2,         txt:'Cara hinchada, nivel 1. Amor, ¿eso es cara o es un airbag?'},
+    {img:'images/cara2.jpg', giro:2,          txt:'Nivel 2: foto desde abajo, para que el ángulo no ayude.'},
+    {img:'images/cara3.jpg', giro:-1,         txt:'Nivel 3: así se ve alguien en su propio velorio.'},
+    {img:'images/millos.jpg', giro:2,         txt:'Con la camiseta de Millonarios. Qué fe tan admirable, si no tiene ningún motivo para existir.'},
+    {solo:'Solo Millonarios, dijeron…<br><br>y Millonarios <b>perdió</b>.<br><br>🕯️ Nuestras condolencias.'},
+    {img:'images/pulso.jpg', giro:-2,         txt:'Foto tomada con pulso de moribundo. Igual se te ve el estilo.'},
+    {img:'images/panas.jpg', giro:2,          txt:'9 años después y casi nadie se murió. Faltó la rata.'},
+    {img:'images/chicha.jpg', giro:-2,        txt:'Brindis de gente fina: chicha y mala vida.'},
+    {img:'images/moto.jpg', giro:2,           txt:'Y ese caballito morado que algún día te va a matar. Maneja bien, que te quiero vivo.'},
+    {img:'images/gato-atigrado.jpg', giro:-2, txt:'Otro gato que también te usa de perchero.'},
+    {img:'images/nana-brazos.jpg', giro:2,    txt:'Y como donde estás tú anda la <b>nana</b>, aquí va ella con su cara de “yo no pedí foto”.'},
+    {img:'images/nana-gorda.jpg', giro:-2,    txt:'La gran pregunta de la humanidad: ¿es gorda o solo tiene los huesos anchos? jajaja'},
+    {img:'images/nana-sofa.jpg', giro:2,      txt:'La nana posando como toda una señora, con arbolito de Navidad y todo.'},
+    {img:'images/nana-mejilla.jpg', giro:-2,  txt:'Ella te quiere. Seguro es por el sándwich.'},
+    {img:'images/sandwich.jpg', giro:2,       txt:'La nana mirando tu sándwich como quien mira una herencia.'},
+    {img:'images/gata-juzga.jpg', giro:-2,    txt:'La nana juzgando todas tus decisiones de vida, incluido Millonarios.'},
+    {img:'images/nana-pelaje.jpg', giro:2,    txt:'Tú escondido detrás de la nana. Igual te vemos.'},
+    {img:'images/juan-nana-cerca.jpg', giro:-2, txt:'Tú y la nana, cara a cara.'},
+    {video:'video/nana-y-juan.mp4', poster:'images/poster-nana-juan.jpg', giro:2, txt:'La nana vigilándote hasta de noche. Dale play 🐱'},
+    {img:'images/nana-dormidos.jpg', giro:-2, txt:'Descansa en paz. (Respira, ¿cierto?)'},
+    {img:'images/nana-juan.jpg', giro:2,      txt:'Tú y la nana durmiendo juntos. Esta me derrite.'},
+    {img:'images/nosotros-sol.jpg', giro:-2,  txt:'Ahora sí, nosotros. Con sol, audífonos y tu cara de “tómala ya”.'},
     {img:'images/nosotros-plaza.jpg', giro:2, txt:'Momentos que pasan rápido, pero a mí me quedan <b>para siempre</b>.'},
-    {img:'images/nosotros-bus.jpg', giro:-2, txt:'Hasta en el bus contigo es buen plan.'},
-    {img:'images/nosotros-bar.jpg', giro:2,  txt:'Brindando contigo, que es de mis planes favoritos.'},
+    {img:'images/nosotros-bus.jpg', giro:-2,  txt:'Hasta en el bus contigo es buen plan.'},
+    {img:'images/nosotros-bar.jpg', giro:2,   txt:'Brindando contigo, que es de mis planes favoritos.'},
     {img:'images/nosotros-brindis.jpg', giro:-1, txt:'Otra más de nosotros, y con trago.'},
     {img:'images/nosotros-llanta.jpg', giro:2, txt:'Tú y yo, en lo más alto. Que sea así siempre.'}
   ];
@@ -161,6 +179,7 @@ h1,h2,.script{font-family:"Pacifico","Brush Script MT","Segoe Script",cursive;fo
     var s = document.createElement('section');
     s.className = 'escena';
     s.id = 'foto'+i;
+    if(p.solo){ s.innerHTML = '<div class="aviso script">'+p.solo+'</div>'; cont.appendChild(s); return; }
     var medio = p.video
       ? '<video controls playsinline preload="metadata" poster="'+p.poster+'" src="'+p.video+'"></video>'
       : '<img alt="" src="'+p.img+'">';
