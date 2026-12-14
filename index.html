@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz cumpleaños, Juan David</title>
+<meta name="theme-color" content="#b3001b">
+<style>
+:root{
+  --rojo:#b3001b;
+  --rojo-hondo:#6e0011;
+  --rojo-vivo:#e0162b;
+  --crema:#fff4ee;
+  --rosa:#ffc6cf;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:radial-gradient(ellipse at 50% 30%,var(--rojo-vivo) 0%,var(--rojo) 55%,var(--rojo-hondo) 100%);
+  color:var(--crema);
+  font-family:"Nunito","Trebuchet MS",system-ui,sans-serif;
+  overflow:hidden;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  -webkit-tap-highlight-color:transparent;
+}
+h1,h2,.script{font-family:"Pacifico","Brush Script MT","Segoe Script",cursive;font-weight:400}
+
+/* ---------- escenas ---------- */
+.escena{
+  position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px 20px;text-align:center;
+  opacity:0;pointer-events:none;transition:opacity .6s ease;
+}
+.escena.activa{opacity:1;pointer-events:auto}
+
+/* ---------- portada ---------- */
+#portada .corazon{
+  width:min(62vw,300px);aspect-ratio:1;border:0;background:none;cursor:pointer;
+  animation:latido 1.3s ease-in-out infinite;
+  filter:drop-shadow(0 10px 30px rgba(0,0,0,.35));
+}
+#portada svg{width:100%;height:100%}
+#portada p{margin-top:26px;font-size:1.25rem;letter-spacing:.02em}
+#portada .script{font-size:2rem;margin-bottom:6px}
+@keyframes latido{0%,100%{transform:scale(1)}14%{transform:scale(1.1)}28%{transform:scale(1)}42%{transform:scale(1.07)}70%{transform:scale(1)}}
+
+/* ---------- felicitación ---------- */
+#felicitacion h1{font-size:clamp(2.6rem,12vw,5rem);line-height:1.1;text-shadow:0 4px 18px rgba(0,0,0,.35)}
+#felicitacion .nombre{font-size:clamp(1.6rem,7vw,2.6rem);margin-top:10px;color:var(--rosa)}
+#felicitacion .edad{
+  margin-top:26px;font-size:clamp(4.5rem,24vw,9rem);font-weight:900;line-height:1;
+  font-family:"Nunito","Trebuchet MS",sans-serif;
+}
+#felicitacion .edad small{display:block;font-size:1.1rem;font-weight:600;letter-spacing:.04em;margin-top:6px;color:var(--rosa)}
+
+/* ---------- fotos ---------- */
+.marco{
+  background:var(--crema);padding:10px 10px 14px;border-radius:6px;
+  box-shadow:0 18px 40px rgba(0,0,0,.45);
+  transform:rotate(var(--giro,-2deg));
+  max-width:min(88vw,460px);
+}
+.marco video,.marco img{display:block;width:100%;max-height:56vh;object-fit:contain;background:#222;border-radius:3px}
+.escena.activa .marco{animation:entra .7s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes entra{from{transform:rotate(calc(var(--giro,-2deg) * 3)) scale(.8);opacity:0}to{transform:rotate(var(--giro,-2deg)) scale(1);opacity:1}}
+.pie{margin-top:22px;max-width:30ch;font-size:1.2rem;line-height:1.45}
+.pie b{font-weight:800;color:var(--rosa)}
+
+/* ---------- final ---------- */
+#final h2{font-size:clamp(2rem,9vw,3.2rem);line-height:1.2;margin-bottom:20px}
+#final p{font-size:1.2rem;line-height:1.55;max-width:32ch;margin-bottom:14px}
+#final .firma{margin-top:10px;font-size:1.8rem;color:var(--rosa)}
+
+/* ---------- controles ---------- */
+.sig{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  background:var(--crema);color:var(--rojo);border:0;border-radius:999px;
+  padding:14px 34px;font:800 1.05rem "Nunito","Trebuchet MS",sans-serif;cursor:pointer;
+  box-shadow:0 8px 22px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .4s,transform .15s;
+  z-index:5;
+}
+.sig.ver{opacity:1;pointer-events:auto}
+.sig:active{transform:translateX(-50%) scale(.95)}
+.sig:focus-visible,#portada .corazon:focus-visible,.audio:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.audio{
+  position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:6;
+  background:rgba(255,244,238,.18);color:var(--crema);border:1px solid rgba(255,244,238,.5);
+  border-radius:999px;padding:8px 14px;font:700 .9rem "Nunito","Trebuchet MS",sans-serif;cursor:pointer;display:none;
+}
+.audio.ver{display:block}
+
+/* ---------- corazones que suben ---------- */
+.lluvia{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+.lluvia span{position:absolute;bottom:-60px;will-change:transform,opacity;animation:sube linear forwards}
+@keyframes sube{to{transform:translateY(-115vh) translateX(var(--dx,0)) rotate(var(--rot,0deg));opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  #portada .corazon{animation:none}
+  .escena.activa .marco{animation:none}
+  .escena{transition:none}
+}
+</style>
+</head>
+<body>
+
+<button class="audio" id="btnAudio" aria-label="Pausar o reproducir el audio">🔊 Audio</button>
+<div class="lluvia" id="lluvia" aria-hidden="true"></div>
+
+<section class="escena activa" id="portada">
+  <p class="script">Juan David,</p>
+  <button class="corazon" id="corazon" aria-label="Toca el corazón">
+    <svg viewBox="0 0 32 29" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path fill="#fff4ee" d="M23.6 0c-3.4 0-5.6 1.9-7.6 4.2C14 1.9 11.800 0 8.400 0 3.700 0 0 3.600 0 8.600c0 7.900 8.600 12.600 15.200 19.700a1.100 1.100 0 0 0 1.600 0C23.400 21.200 32 16.500 32 8.600 32 3.600 28.300 0 23.600 0z"/>
+    </svg>
+  </button>
+  <p>Tócalo, es para ti</p>
+</section>
+
+<section class="escena" id="felicitacion">
+  <h1>Feliz cumpleaños</h1>
+  <div class="nombre script">Juan David</div>
+  <div class="edad">28<small>años de ser tú</small></div>
+</section>
+
+<!-- Las escenas de fotos se arman desde el script -->
+<div id="fotos"></div>
+
+<section class="escena" id="final">
+  <h2>Y ahora lo último</h2>
+  <p>Espérate hasta el 15, que ese día me pagan y te doy tu regalo de cumpleaños.</p>
+  <p>Mientras tanto, quiero que sepas que te amo y te quiero mucho.</p>
+  <div class="firma script">Yesica ❤</div>
+</section>
+
+<button class="sig" id="sig">Siguiente</button>
+
+<script>
+(function(){
+  // Cada paso: foto, giro del marco y lo que dice debajo.
+  var pasos = [
+    {img:'images/juan-frenillos.jpg', giro:-2, txt:'Primero, los dientes de antes. Sí, <b>frenillos</b> 😂'},
+    {img:'images/juan-sonrisa.jpg', giro:2,  txt:'Y mira cómo quedó esa sonrisa. Ya no tienes los dientes así, pero es un recuerdo y yo lo guardo.'},
+    {img:'images/juan-bandera.jpg', giro:-2, txt:'Siempre sonriendo, hasta con la bandera de testigo.'},
+    {img:'images/nana-brazos.jpg', giro:2,   txt:'Y como donde estás tú anda la <b>nana</b>, aquí va ella con su cara de “yo no pedí foto”.'},
+    {img:'images/nana-sofa.jpg', giro:-2,    txt:'La nana posando como toda una señora, con arbolito de Navidad y todo.'},
+    {img:'images/nana-cama.jpg', giro:2,     txt:'La dueña de la casa, descansando.'},
+    {img:'images/nana-dormida.jpg', giro:-1, txt:'Ella celebrando tu cumpleaños con una siesta.'},
+    {img:'images/juan-nana-cerca.jpg', giro:2, txt:'Tú y la nana, cara a cara.'},
+    {video:'video/nana-y-juan.mp4', poster:'images/poster-nana-juan.jpg', giro:-2, txt:'La nana vigilándote hasta de noche. Dale play 🐱'},
+    {img:'images/nana-juan.jpg', giro:2,     txt:'Tú y la nana durmiendo juntos. Esta me derrite.'},
+    {img:'images/nosotros-sol.jpg', giro:-2, txt:'Ahora sí, nosotros. Con sol, audífonos y tu cara de “tómala ya”.'},
+    {img:'images/nosotros-plaza.jpg', giro:2, txt:'Momentos que pasan rápido, pero a mí me quedan <b>para siempre</b>.'},
+    {img:'images/nosotros-bus.jpg', giro:-2, txt:'Hasta en el bus contigo es buen plan.'},
+    {img:'images/nosotros-bar.jpg', giro:2,  txt:'Brindando contigo, que es de mis planes favoritos.'},
+    {img:'images/nosotros-brindis.jpg', giro:-1, txt:'Otra más de nosotros, y con trago.'},
+    {img:'images/nosotros-llanta.jpg', giro:2, txt:'Tú y yo, en lo más alto. Que sea así siempre.'}
+  ];
+
+  var cont = document.getElementById('fotos');
+  pasos.forEach(function(p,i){
+    var s = document.createElement('section');
+    s.className = 'escena';
+    s.id = 'foto'+i;
+    var medio = p.video
+      ? '<video controls playsinline preload="metadata" poster="'+p.poster+'" src="'+p.video+'"></video>'
+      : '<img alt="" src="'+p.img+'">';
+    s.innerHTML = '<div class="marco" style="--giro:'+p.giro+'deg">'+medio+'</div><p class="pie">'+p.txt+'</p>';
+    cont.appendChild(s);
+  });
+
+  var escenas = ['portada','felicitacion'];
+  pasos.forEach(function(_,i){escenas.push('foto'+i);});
+  escenas.push('final');
+
+  // Índice de la escena actual.
+  var idx = 0;
+  var btn = document.getElementById('sig');
+  var btnAudio = document.getElementById('btnAudio');
+  var lluvia = document.getElementById('lluvia');
+  var audio = null;
+
+  function corazones(n, tamMin, tamMax){
+    var emojis = ['❤','💖','💕','💗','🌹'];
+    for(var i=0;i<n;i++){
+      var c = document.createElement('span');
+      c.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      c.style.left = Math.random()*100+'vw';
+      c.style.fontSize = (tamMin + Math.random()*(tamMax-tamMin))+'px';
+      c.style.animationDuration = (3.5+Math.random()*3.5)+'s';
+      c.style.animationDelay = (Math.random()*0.9)+'s';
+      c.style.setProperty('--dx',(Math.random()*120-60)+'px');
+      c.style.setProperty('--rot',(Math.random()*60-30)+'deg');
+      lluvia.appendChild(c);
+      (function(el){setTimeout(function(){el.remove();},9000);})(c);
+    }
+  }
+
+  function ir(n){
+    document.getElementById(escenas[idx]).classList.remove('activa');
+    var vv = document.querySelector('#'+escenas[idx]+' video'); if(vv) vv.pause();
+    idx = n;
+    document.getElementById(escenas[idx]).classList.add('activa');
+    btn.classList.remove('ver');
+    var ultima = idx === escenas.length-1;
+    if(ultima){ corazones(40,20,44); }
+    else { setTimeout(function(){btn.classList.add('ver');}, idx===1 ? 1800 : 700); }
+  }
+
+  document.getElementById('corazon').addEventListener('click', function(){
+    corazones(70,22,52);
+    // El audio se inicia aquí porque el toque permite reproducir sonido en el celular.
+    audio = new Audio('audio/mensaje.mp3');
+    audio.addEventListener('canplaythrough', function(){ btnAudio.classList.add('ver'); });
+    audio.addEventListener('ended', function(){ btnAudio.textContent = '🔁 Repetir'; });
+    audio.play().catch(function(){});
+    setTimeout(function(){ ir(1); }, 900);
+  });
+
+  btnAudio.addEventListener('click', function(){
+    if(!audio) return;
+    if(audio.ended){ audio.currentTime = 0; audio.play(); btnAudio.textContent = '🔊 Audio'; return; }
+    if(audio.paused){ audio.play(); btnAudio.textContent = '🔊 Audio'; }
+    else { audio.pause(); btnAudio.textContent = '▶ Audio'; }
+  });
+
+  btn.addEventListener('click', function(){
+    if(idx < escenas.length-1){ ir(idx+1); }
+  });
+})();
+</script>
+</body>
+</html>
